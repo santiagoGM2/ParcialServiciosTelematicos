@@ -1,0 +1,24 @@
+﻿acl "maestro" {
+    192.168.56.10;
+};
+
+options {
+    directory "/var/cache/bind";
+
+    // Sin recursion publica (misma seguridad que el maestro)
+    recursion no;
+    allow-recursion { none; };
+
+    // Aceptar consultas de cualquiera
+    allow-query { any; };
+
+    // Solo el maestro puede hacer transferencias hacia otros esclavos
+    allow-transfer { none; };
+
+    // Escuchar en todas las interfaces
+    listen-on { any; };
+    listen-on-v6 { any; };
+
+    dnssec-validation no;
+    auth-nxdomain no;
+};

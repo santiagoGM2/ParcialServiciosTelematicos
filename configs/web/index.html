@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Parcial Servicios Telem├íticos - Santiago G├│mez</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f0f0f0; }
+        h1 { color: #003366; }
+        h2 { color: #0055aa; }
+        .container { background: white; padding: 30px; border-radius: 8px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background: #003366; color: white; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        .highlight { background: #fffde7; padding: 15px; border-left: 4px solid #f9a825; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Parcial de Servicios Telem├íticos</h1>
+    <h2>Universidad Aut├│noma de Occidente</h2>
+    <p><strong>Estudiante:</strong> Santiago G├│mez</p>
+    <p><strong>Asignatura:</strong> Servicios Telem├íticos</p>
+    <p><strong>Fecha:</strong> Marzo 3 de 2026</p>
+
+    <div class="highlight">
+        <p>Este servidor demuestra la compresi├│n gzip mediante mod_deflate en Apache.
+        El contenido HTML, CSS y JavaScript es comprimido antes de ser transmitido
+        al cliente, reduciendo significativamente el ancho de banda utilizado.</p>
+    </div>
+
+    <h2>Infraestructura implementada</h2>
+    <table>
+        <tr><th>VM</th><th>Hostname</th><th>IP</th><th>Servicio</th></tr>
+        <tr><td>VM1</td><td>maestro.empresa.local</td><td>192.168.56.10</td><td>DNS Maestro BIND9</td></tr>
+        <tr><td>VM2</td><td>esclavo.empresa.local</td><td>192.168.56.11</td><td>DNS Esclavo BIND9</td></tr>
+        <tr><td>VM3</td><td>web.empresa.local</td><td>192.168.56.20</td><td>Apache + ngrok</td></tr>
+    </table>
+
+    <h2>Configuraci├│n de compresi├│n</h2>
+    <p>El m├│dulo mod_deflate comprime los siguientes tipos de contenido usando el algoritmo DEFLATE
+    que combina LZ77 y codificaci├│n Huffman para producir salida compatible con gzip.</p>
+    <ul>
+        <li>text/html ÔÇö P├íginas HTML</li>
+        <li>text/css ÔÇö Hojas de estilo CSS</li>
+        <li>application/javascript ÔÇö Scripts JavaScript</li>
+        <li>application/json ÔÇö Datos JSON</li>
+        <li>text/xml ÔÇö Documentos XML</li>
+    </ul>
+    <p>Los archivos binarios ya comprimidos como im├ígenes JPG, PNG, GIF, videos MP4 y AVI,
+    archivos ZIP y RAR est├ín excluidos de la compresi├│n para evitar overhead innecesario
+    en CPU sin beneficio real de reducci├│n de tama├▒o.</p>
+
+    <h2>Beneficios medidos</h2>
+    <p>La compresi├│n gzip t├¡picamente reduce el tama├▒o de archivos de texto entre un 60% y 80%,
+    mejorando los tiempos de carga especialmente en conexiones lentas o m├│viles.</p>
+</div>
+</body>
+</html>

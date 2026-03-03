@@ -1,0 +1,19 @@
+﻿
+
+// Zona directa - empresa.local
+zone "empresa.local" {
+    type master;
+    file "/etc/bind/zones/db.empresa.local";
+    allow-transfer { esclavos; };
+    notify yes;
+    also-notify { 192.168.56.11; };
+};
+
+// Zona inversa - red 192.168.56.0/24
+zone "56.168.192.in-addr.arpa" {
+    type master;
+    file "/etc/bind/zones/db.192.168.56";
+    allow-transfer { esclavos; };
+    notify yes;
+    also-notify { 192.168.56.11; };
+};

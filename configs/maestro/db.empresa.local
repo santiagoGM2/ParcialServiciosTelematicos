@@ -1,0 +1,27 @@
+﻿$TTL    86400
+@       IN      SOA     maestro.empresa.local. admin.empresa.local. (
+                        2026030302  ; Serial (formato: YYYYMMDDnn)
+                        3600        ; Refresh - cada hora el esclavo consulta
+                        1800        ; Retry  - si falla, reintenta en 30 min
+                        604800      ; Expire - zona valida 7 dias sin maestro
+                        86400 )     ; Negative TTL
+
+; Servidores de nombres autoritativos
+@       IN      NS      maestro.empresa.local.
+@       IN      NS      esclavo.empresa.local.
+
+; Registros A (IPv4)
+maestro         IN      A       192.168.56.10
+esclavo         IN      A       192.168.56.11
+web             IN      A       192.168.56.20
+www             IN      A       192.168.56.20
+
+; Registro AAAA (IPv6)
+maestro         IN      AAAA    fd00::10
+esclavo         IN      AAAA    fd00::11
+web             IN      AAAA    fd00::20
+
+; Registros CNAME (alias)
+ftp             IN      CNAME   web.empresa.local.
+correo          IN      CNAME   web.empresa.local.
+prueba          IN      A       192.168.56.99

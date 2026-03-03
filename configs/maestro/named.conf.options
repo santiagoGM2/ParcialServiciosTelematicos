@@ -1,0 +1,28 @@
+﻿acl "esclavos" {
+    192.168.56.11;
+};
+
+acl "red-local" {
+    192.168.56.0/24;
+    127.0.0.1;
+};
+
+options {
+    directory "/var/cache/bind";
+
+    recursion no;
+    allow-recursion { none; };
+
+    allow-query { any; };
+
+    allow-transfer { esclavos; };
+
+    notify yes;
+    also-notify { 192.168.56.11; };
+
+    listen-on { any; };
+    listen-on-v6 { any; };
+
+    dnssec-validation no;
+    auth-nxdomain no;
+};

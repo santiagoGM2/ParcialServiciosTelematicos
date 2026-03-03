@@ -1,0 +1,20 @@
+﻿options {
+    directory "/var/cache/bind";
+
+    recursion yes;
+    allow-recursion { any; };
+    allow-query { any; };
+
+    listen-on { any; };
+    listen-on-v6 { any; };
+
+    dnssec-validation no;
+    auth-nxdomain no;
+
+    // Reenviar dominios externos al DNS de Google
+    forwarders {
+        8.8.8.8;
+        8.8.4.4;
+    };
+    forward only;
+};
